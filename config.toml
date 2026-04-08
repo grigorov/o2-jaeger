@@ -1,0 +1,14 @@
+[openobserve]
+addr = "https://ob.example.com"
+# base64("user:password") или base64("user:token")
+auth = "base64encodedcredentials"
+# Имя или ID организации (оба формата поддерживаются)
+org = "default"
+trace_stream = "default"
+trace_list_index_stream = "trace_list_index"
+distinct_values_stream = "distinct_values_traces_default"
+default_trace_detail_search_range_time = 24
+default_queryui_max_search_range_time = 1
+default_servicename_size = 1000
+default_operationname_size = 10000
+default_span_size = 10000

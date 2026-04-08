@@ -1,0 +1,32 @@
+services:
+  o2-jaeger:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      # Обязательные параметры
+      - OO_ADDR=${OO_ADDR:-https://ob.example.com}
+      - OO_AUTH=${OO_AUTH:-}
+      - OO_ORG=${OO_ORG:-default}
+
+      # Опциональные параметры
+      - OO_TRACE_STREAM=${OO_TRACE_STREAM:-default}
+      - OO_TRACE_LIST_INDEX_STREAM=${OO_TRACE_LIST_INDEX_STREAM:-trace_list_index}
+      - OO_DISTINCT_VALUES_STREAM=${OO_DISTINCT_VALUES_STREAM:-distinct_values_traces_default}
+      - OO_DEFAULT_TRACE_DETAIL_SEARCH_RANGE_TIME=${OO_DEFAULT_TRACE_DETAIL_SEARCH_RANGE_TIME:-24}
+      - OO_DEFAULT_QUERYUI_MAX_SEARCH_RANGE_TIME=${OO_DEFAULT_QUERYUI_MAX_SEARCH_RANGE_TIME:-1}
+      - OO_DEFAULT_SERVICENAME_SIZE=${OO_DEFAULT_SERVICENAME_SIZE:-1000}
+      - OO_DEFAULT_OPERATIONNAME_SIZE=${OO_DEFAULT_OPERATIONNAME_SIZE:-10000}
+      - OO_DEFAULT_SPAN_SIZE=${OO_DEFAULT_SPAN_SIZE:-10000}
+
+      # Логирование
+      - RUST_LOG=${RUST_LOG:-info}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/services"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
